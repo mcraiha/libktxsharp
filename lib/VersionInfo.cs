@@ -13,7 +13,13 @@ public static class VersionInfo
 	/// <returns>Version string</returns>
 	public static string GetVersion()
 	{
-		var version = Assembly.GetEntryAssembly()!.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
-		return version;
+		Assembly assembly = typeof(VersionInfo).Assembly;
+		string? informationalVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+		if (!string.IsNullOrEmpty(informationalVersion))
+		{
+			return informationalVersion;
+		}
+
+		return assembly.GetName().Version?.ToString() ?? string.Empty;
 	}
 }
